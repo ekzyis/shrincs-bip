@@ -28,7 +28,7 @@ vectors:
 
 clean:
 	find . -type d -name __pycache__ -prune -exec rm -rf {} +
-	rm -rf .mypy_cache SHRINCS.new.md
+	rm -rf .mypy_cache SHRINCS.new.md build dist impl/*.egg-info
 
 bip-shrincs: template
 	rm -rf bips
@@ -36,5 +36,6 @@ bip-shrincs: template
 	cp SHRINCS.md bips/bip-XXXX.md
 	cp -r impl docs img bips/bip-XXXX
 	rm -r bips/bip-XXXX/impl/meta
+	rm -rf bips/bip-XXXX/impl/*.egg-info
 	find bips/bip-XXXX -type d -name __pycache__ -prune -exec rm -rf {} +
 	$(PYTHON) rewrite_bip_links.py
